@@ -10,7 +10,13 @@ AJO's editor requires a specific HTML dialect — `acr-*` classes, `data-*` attr
 
 ### 1. Node.js (v18 or later)
 
-Node.js is required to run the brand extraction scripts and the preview server.
+Skip this step if you already have Node.js. To check:
+
+```bash
+node --version
+```
+
+If you see a version number (e.g. `v22.x.x`), you're good. If not:
 
 **macOS:**
 ```bash
@@ -29,13 +35,17 @@ node --version
 npm --version
 ```
 
-Both should print version numbers (e.g. `v22.x.x`).
-
 ---
 
 ### 2. Git
 
-Git is required to clone this repository.
+Skip this step if you already have Git. To check:
+
+```bash
+git --version
+```
+
+If you see a version number, you're good. If not:
 
 **macOS:**
 ```bash
@@ -49,62 +59,99 @@ brew install git
 **Windows:**
 - Download Git for Windows from [git-scm.com](https://git-scm.com) and run the installer.
 - Recommended settings: use the default editor, select "Git from the command line and also from 3rd-party software", and leave everything else as default.
-- Verify after installing:
-
-```powershell
-git --version
-```
 
 ---
 
 ### 3. Claude Code
 
-Claude Code is Anthropic's AI coding CLI. This project is designed to run inside it.
-
-- Download from [claude.ai/code](https://claude.ai/code) — available as a CLI, desktop app, or VS Code / JetBrains extension.
-- Sign in with your Anthropic account.
-- Verify the CLI is available:
+Skip this step if you already have Claude Code installed. To check:
 
 ```bash
 claude --version
 ```
 
+If you see a version number, you're good. If not:
+
+- Download from [claude.ai/code](https://claude.ai/code) — available as a CLI, desktop app, or VS Code / JetBrains extension.
+- Sign in with your Anthropic account after installing.
+
 ---
 
 ## Setup
 
-Once the prerequisites are installed, clone the repo and run the setup steps in order:
+Choose whichever path fits how you work.
 
-### 1. Clone the repository
+---
+
+### Path A — Standard (terminal first)
+
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/ivoryadobe/ivory-ajo-email-designer.git
 cd ivory-ajo-email-designer
 ```
 
-### 2. Install Node dependencies
+**2. Install Node dependencies**
 
 ```bash
 npm install
 ```
 
-This installs `playwright` (browser automation) and `sharp` (image analysis).
+**3. Install Playwright's Chromium browser**
 
-### 3. Install Playwright's Chromium browser
-
-Playwright downloads the browser binaries separately from the npm package. This is a one-time step (~170 MB):
+One-time step (~170 MB):
 
 ```bash
 npx playwright install chromium
 ```
 
-### 4. Install the AJO Email skill into Claude Code
+**4. Install the AJO Email skill**
+
+One-time step per machine — the skill persists across all Claude Code sessions once installed:
 
 ```bash
 claude skill install skill/ajo-email-sonnet.skill
 ```
 
 Use `ajo-email-opus.skill` if you're running on the Opus model.
+
+**5. Open the project in Claude Code**
+
+```bash
+claude
+```
+
+---
+
+### Path B — Start from Claude Code
+
+If you prefer to stay inside Claude Code from the start:
+
+**1. Create an empty folder for the project and open it in Claude Code**
+
+Create a folder wherever you keep your projects, then open it in Claude Code — either via the desktop app (File → Open Folder) or from your terminal:
+
+```bash
+mkdir ivory-ajo-email-designer
+cd ivory-ajo-email-designer
+claude
+```
+
+**2. Run all setup commands in the Claude Code terminal**
+
+Once Claude Code is open, use its built-in terminal to run:
+
+```bash
+git clone https://github.com/ivoryadobe/ivory-ajo-email-designer.git .
+npm install
+npx playwright install chromium
+claude skill install skill/ajo-email-sonnet.skill
+```
+
+> Note the `.` at the end of the `git clone` command — it clones into the current folder rather than creating a subfolder.
+
+Claude Code will automatically pick up `CLAUDE.md` and you're ready to go.
 
 ---
 
@@ -121,14 +168,6 @@ Then open `http://localhost:3000` in your browser. Generated emails are served f
 ```
 http://localhost:3000/output/<folder>/<file>.html
 ```
-
-### Open the project in Claude Code
-
-```bash
-claude
-```
-
-Then describe what you want using one of the three workstreams below.
 
 ---
 
