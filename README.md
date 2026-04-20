@@ -87,6 +87,8 @@ Choose whichever path fits how you work.
 
 **1. Clone the repository**
 
+In your terminal, navigate to the folder where you want to store the project, then clone:
+
 ```bash
 git clone https://github.com/ivoryadobe/ivory-ajo-email-designer.git
 cd ivory-ajo-email-designer
@@ -152,22 +154,6 @@ claude skill install skill/ajo-email-sonnet.skill
 > Note the `.` at the end of the `git clone` command — it clones into the current folder rather than creating a subfolder.
 
 Claude Code will automatically pick up `CLAUDE.md` and you're ready to go.
-
----
-
-## Quick Start
-
-### Start the preview server
-
-```bash
-npm run preview
-```
-
-Then open `http://localhost:3000` in your browser. Generated emails are served from the `output/` folder at:
-
-```
-http://localhost:3000/output/<folder>/<file>.html
-```
 
 ---
 
