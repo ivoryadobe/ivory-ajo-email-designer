@@ -8,26 +8,107 @@ AJO's editor requires a specific HTML dialect — `acr-*` classes, `data-*` attr
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) v18+
-- [Claude Code](https://claude.ai/code) CLI or desktop app
-- The `ajo-email` skill installed (see below)
+### 1. Node.js (v18 or later)
 
+Node.js is required to run the brand extraction scripts and the preview server.
+
+**macOS:**
 ```bash
-npm install
-npx playwright install chromium
+# Option A — installer: download the LTS package from https://nodejs.org
+# Option B — Homebrew (recommended if you already use Homebrew):
+brew install node
+```
+
+**Windows:**
+- Download the LTS installer from [nodejs.org](https://nodejs.org) and run it.
+- Accept all defaults. The installer adds `node` and `npm` to your PATH automatically.
+- Open a new terminal after installing and verify:
+
+```powershell
+node --version
+npm --version
+```
+
+Both should print version numbers (e.g. `v22.x.x`).
+
+---
+
+### 2. Git
+
+Git is required to clone this repository.
+
+**macOS:**
+```bash
+# Git ships with Xcode Command Line Tools — run this and follow the prompt:
+xcode-select --install
+
+# Or install via Homebrew:
+brew install git
+```
+
+**Windows:**
+- Download Git for Windows from [git-scm.com](https://git-scm.com) and run the installer.
+- Recommended settings: use the default editor, select "Git from the command line and also from 3rd-party software", and leave everything else as default.
+- Verify after installing:
+
+```powershell
+git --version
 ```
 
 ---
 
-## Quick Start
+### 3. Claude Code
 
-### Install the skill
+Claude Code is Anthropic's AI coding CLI. This project is designed to run inside it.
+
+- Download from [claude.ai/code](https://claude.ai/code) — available as a CLI, desktop app, or VS Code / JetBrains extension.
+- Sign in with your Anthropic account.
+- Verify the CLI is available:
+
+```bash
+claude --version
+```
+
+---
+
+## Setup
+
+Once the prerequisites are installed, clone the repo and run the setup steps in order:
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ivoryadobe/ivory-ajo-email-designer.git
+cd ivory-ajo-email-designer
+```
+
+### 2. Install Node dependencies
+
+```bash
+npm install
+```
+
+This installs `playwright` (browser automation) and `sharp` (image analysis).
+
+### 3. Install Playwright's Chromium browser
+
+Playwright downloads the browser binaries separately from the npm package. This is a one-time step (~170 MB):
+
+```bash
+npx playwright install chromium
+```
+
+### 4. Install the AJO Email skill into Claude Code
 
 ```bash
 claude skill install skill/ajo-email-sonnet.skill
 ```
 
-Use `ajo-email-opus.skill` if you're on the Opus model.
+Use `ajo-email-opus.skill` if you're running on the Opus model.
+
+---
+
+## Quick Start
 
 ### Start the preview server
 
@@ -35,7 +116,19 @@ Use `ajo-email-opus.skill` if you're on the Opus model.
 npm run preview
 ```
 
-Then open `http://localhost:3000` — generated emails are served from the `output/` folder.
+Then open `http://localhost:3000` in your browser. Generated emails are served from the `output/` folder at:
+
+```
+http://localhost:3000/output/<folder>/<file>.html
+```
+
+### Open the project in Claude Code
+
+```bash
+claude
+```
+
+Then describe what you want using one of the three workstreams below.
 
 ---
 
@@ -111,8 +204,8 @@ Every run creates a timestamped subfolder inside `output/` — nothing is ever w
 
 After editing anything inside `skill/ajo-email/`, repack both `.skill` files:
 
+**Windows (PowerShell, run from the `skill/` directory):**
 ```powershell
-# Windows PowerShell (run from the skill/ directory)
 cd skill
 Compress-Archive -Path ajo-email -DestinationPath ajo-email-sonnet.zip -CompressionLevel Optimal -Force
 Move-Item -Force ajo-email-sonnet.zip ajo-email-sonnet.skill
@@ -120,8 +213,8 @@ Compress-Archive -Path ajo-email -DestinationPath ajo-email-opus.zip -Compressio
 Move-Item -Force ajo-email-opus.zip ajo-email-opus.skill
 ```
 
+**macOS / Linux (run from the `skill/` directory):**
 ```bash
-# macOS / Linux (run from the skill/ directory)
 cd skill
 zip -r ajo-email-sonnet.skill ajo-email
 zip -r ajo-email-opus.skill ajo-email
