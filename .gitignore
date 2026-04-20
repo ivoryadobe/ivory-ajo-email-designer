@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Generated output — keep folder structure, ignore contents
+output/*
+!output/README.md
+
+# User-supplied input files — keep folder structure, ignore contents
+input/*
+!input/README.md
+
+# Local Claude Code settings (machine-specific paths and permissions)
+.claude/settings.local.json
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp

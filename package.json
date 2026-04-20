@@ -1,0 +1,13 @@
+{
+  "name": "ivory-ajo-email-designer",
+  "description": "Ivory AJO Email Designer — Claude Code project for generating AJO-compatible HTML emails via skill-driven brand extraction, retrofit, and generation workstreams.",
+  "scripts": {
+    "preview": "npx serve . -p 3000 --no-clipboard",
+    "extract-brand": "node skill/ajo-email/scripts/extract-brand.js",
+    "extract-colors": "node skill/ajo-email/scripts/extract-colors.js"
+  },
+  "dependencies": {
+    "playwright": "^1.59.1",
+    "sharp": "^0.34.5"
+  }
+}
