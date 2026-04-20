@@ -132,13 +132,7 @@ If you prefer to stay inside Claude Code from the start:
 
 **1. Create an empty folder for the project and open it in Claude Code**
 
-Create a folder wherever you keep your projects, then open it in Claude Code — either via the desktop app (File → Open Folder) or from your terminal:
-
-```bash
-mkdir ivory-ajo-email-designer
-cd ivory-ajo-email-designer
-claude
-```
+Create a folder wherever you keep your projects, then open it in Claude Code.
 
 **2. Run all setup commands in the Claude Code terminal**
 
